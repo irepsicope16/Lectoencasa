@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe Visual Familias</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f0; --card:#ffffff; --ink:#2d2a32; --muted:#6b6672; --line:#e9e2d8;
+  --agua:#4fb3a9; --agua-s:#e3f4f2; --lila:#9b86c9; --lila-s:#efeaf8;
+  --beige:#d9b98c; --beige-s:#f7efe2; --coral:#e0826d; --coral-s:#fbe9e4;
+  --b1:#e0826d; --b2:#eba679; --b3:#e8cf7a; --b4:#7fc3a6; --b5:#4fb3a9;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d1b20; --card:#27242b; --ink:#f1ede7; --muted:#aaa3b3; --line:#3a3640;
+  --agua-s:#20393a; --lila-s:#2f2a3d; --beige-s:#3a3226; --coral-s:#3d2a26;}}
+:root[data-theme="dark"]{--bg:#1d1b20; --card:#27242b; --ink:#f1ede7; --muted:#aaa3b3; --line:#3a3640;
+  --agua-s:#20393a; --lila-s:#2f2a3d; --beige-s:#3a3226; --coral-s:#3d2a26;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+.demo{background:var(--lila-s);border:1px dashed var(--lila);border-radius:12px;padding:10px 14px;font-size:.9rem;margin-bottom:18px}
+header.hero{display:flex;gap:18px;align-items:center;background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
+.avatar{flex:none;width:76px;height:76px;border-radius:50%;background:var(--agua-s);display:grid;place-items:center;font-size:2.2rem}
+h1{margin:0;font-size:1.6rem} h2{font-size:1.25rem;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2 .n{background:var(--agua);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:.9rem;flex:none}
+.sub{color:var(--muted);margin:4px 0 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--beige-s);border-radius:999px;padding:6px 12px;font-size:.9rem;font-weight:600}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.tool{border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--bg);text-align:left;color:inherit;font:inherit}
+.tool[aria-pressed="true"]{border-color:var(--agua);box-shadow:0 0 0 2px var(--agua) inset}
+.tool b{display:block} .tool small{color:var(--muted)}
+.ico{font-size:1.5rem}
+/* escala */
+.scale-legend{display:flex;gap:4px;margin:6px 0 16px;font-size:.75rem;color:var(--muted)}
+.scale-legend span{flex:1;text-align:center;padding-top:6px;border-top:6px solid}
+.row{display:grid;grid-template-columns:minmax(120px,1.1fr) 2fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row .lbl b{display:block} .row .lbl small{color:var(--muted)}
+.track{position:relative;height:18px;border-radius:999px;background:linear-gradient(90deg,var(--b1) 0 20%,var(--b2) 20% 40%,var(--b3) 40% 60%,var(--b4) 60% 80%,var(--b5) 80%);opacity:.9}
+.dot{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--card);border:4px solid var(--ink);transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.score{font-size:.78rem;color:var(--muted);margin-top:4px;display:none}
+.pro .score{display:block}
+.toggle{margin-left:auto;font-size:.85rem;font-weight:600;display:flex;gap:6px;align-items:center;cursor:pointer}
+/* lectura */
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{flex:1 1 120px;border-radius:14px;padding:12px;text-align:center;position:relative}
+.step .e{font-size:1.6rem} .step b{display:block} .step small{display:block}
+.ok{background:var(--agua-s)} .mid{background:var(--beige-s)} .low{background:var(--coral-s)}
+/* sistemas */
+.eco{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.sys{border-radius:16px;padding:14px}
+.sys h3{margin:0 0 8px;font-size:1rem}
+.sys ul{margin:0;padding:0;list-style:none;font-size:.92rem}
+.sys li{padding:3px 0 3px 24px;position:relative}
+.sys li::before{position:absolute;left:0;font-weight:800}
+.sys li.mas::before{content:"＋";color:var(--agua)} .sys li.menos::before{content:"－";color:var(--coral)}
+.center{grid-column:1/-1;justify-self:center;background:var(--card);border:3px solid var(--lila);border-radius:999px;padding:8px 20px;font-weight:800;order:0}
+.s-bio{background:var(--agua-s)} .s-fam{background:var(--lila-s)} .s-ctx{background:var(--beige-s)} .s-ped{background:var(--coral-s)}
+/* sintesis */
+.tri{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tri div{border-radius:16px;padding:16px}
+.tri .e{font-size:1.8rem}
+/* sugerencias */
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--beige-s);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--agua);color:#fff}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.card .e{font-size:1.6rem}
+.timeline{display:flex;gap:0;flex-wrap:wrap}
+.tl{flex:1 1 150px;border-top:4px solid var(--lila);padding:10px 8px 0;position:relative}
+.tl::before{content:"";position:absolute;top:-9px;left:8px;width:14px;height:14px;border-radius:50%;background:var(--lila)}
+.tl small{color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+@media (max-width:600px){.eco{grid-template-columns:1fr}.row{grid-template-columns:1fr}header.hero{flex-direction:column;text-align:center}}
+@media (prefers-reduced-motion:reduce){.dot{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+<div class="demo">🔎 <b>Prototipo con un caso ficticio.</b> Así vería la familia el informe "traducido". Los datos los cargaría la app a partir del PDF/Word del profesional, y el profesional revisa todo antes de compartirlo.</div>
+
+<header class="hero">
+  <div class="avatar">🧒</div>
+  <div>
+    <h1>El informe de Tomi, explicado</h1>
+    <p class="sub">8 años · 3.º grado · Evaluación psicopedagógica · Octubre 2026</p>
+    <p style="margin:8px 0 0"><b>¿Por qué consultaron?</b> Le cuesta leer en voz alta, se frustra con la tarea y la maestra notó que copia lento del pizarrón.</p>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">1</span>Qué hicimos para conocerlo</h2>
+  <p class="sub" style="margin-top:-6px;margin-bottom:12px">Tocá cada prueba para ver qué mide, en palabras simples.</p>
+  <div class="grid" id="tools"></div>
+  <p id="toolinfo" class="card" style="margin-top:12px">👆 Elegí una prueba.</p>
+</section>
+
+<section id="res">
+  <h2><span class="n">2</span>Cómo le fue <label class="toggle"><input type="checkbox" id="pro"> Ver puntajes</label></h2>
+  <div class="scale-legend">
+    <span style="border-color:var(--b1)">Necesita mucho apoyo</span><span style="border-color:var(--b2)">Necesita apoyo</span><span style="border-color:var(--b3)">Esperable, algo por debajo</span><span style="border-color:var(--b4)">Esperable para su edad</span><span style="border-color:var(--b5)">Fortaleza</span>
+  </div>
+  <div id="rows"></div>
+  <p class="note">La escala compara a Tomi con chicos de su misma edad. No es una nota ni dice "cuánto vale": muestra dónde necesita más ayuda hoy.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>El camino de la lectura</h2>
+  <div class="steps">
+    <div class="step ok"><div class="e">🔤</div><b>Letras y sonidos</b><small>Las reconoce ✔</small></div>
+    <div class="step mid"><div class="e">🧩</div><b>Armar palabras</b><small>Lo logra, pero lento</small></div>
+    <div class="step low"><div class="e">⚡</div><b>Leer con fluidez</b><small>Acá está la mayor dificultad</small></div>
+    <div class="step ok"><div class="e">💡</div><b>Entender lo que escucha</b><small>¡Muy bien! Comprende cuando le leen</small></div>
+  </div>
+  <p class="note">👉 Tomi <b>entiende</b> muy bien; lo que le cuesta es <b>decodificar rápido</b>. Por eso se cansa y parece que "no quiere".</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Tomi en su mundo</h2>
+  <p class="sub" style="margin-top:-6px;margin-bottom:12px">Lo que lo <b style="color:var(--agua)">ayuda (＋)</b> y lo que le <b style="color:var(--coral)">dificulta (－)</b> en cada área de su vida.</p>
+  <div class="eco">
+    <div class="center">🧒 Tomi</div>
+    <div class="sys s-bio"><h3>🫀 Cuerpo y desarrollo</h3><ul>
+      <li class="mas">Visión y audición controladas, sin alteraciones</li>
+      <li class="menos">Antecedente de retraso leve en el habla</li>
+      <li class="menos">Duerme poco en semana (≈ 8 h)</li></ul></div>
+    <div class="sys s-fam"><h3>🏠 Familia</h3><ul>
+      <li class="mas">Familia muy presente y comprometida</li>
+      <li class="mas">Le leen cuentos de noche</li>
+      <li class="menos">La tarea se volvió un momento de conflicto</li></ul></div>
+    <div class="sys s-ctx"><h3>🌳 Entorno y emociones</h3><ul>
+      <li class="mas">Le encanta el fútbol, tiene amigos</li>
+      <li class="menos">Se compara con su hermana y dice "soy tonto"</li>
+      <li class="menos">Mucho tiempo de pantallas</li></ul></div>
+    <div class="sys s-ped"><h3>📚 Escuela</h3><ul>
+      <li class="mas">Maestra atenta y abierta a ajustes</li>
+      <li class="menos">Mucha copia del pizarrón</li>
+      <li class="menos">Lectura en voz alta frente a todos</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>En 3 ideas</h2>
+  <div class="tri">
+    <div class="ok"><div class="e">💪</div><b>Sus fortalezas</b><p>Razona muy bien, tiene buen vocabulario y comprende cuando escucha.</p></div>
+    <div class="mid"><div class="e">🧗</div><b>Su desafío</b><p>Leer y escribir de forma automática y rápida. Esto lo cansa y lo frustra.</p></div>
+    <div class="low"><div class="e">🤝</div><b>Lo que necesita</b><p>Apoyo específico en lectura, ajustes en el aula y cuidar cómo se ve a sí mismo.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Qué podemos hacer</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-t="fam">🏠 En casa</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="esc">🏫 En la escuela</button>
+  </div>
+  <div class="cards" id="sug"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Próximos pasos</h2>
+  <div class="timeline">
+    <div class="tl"><b>Ahora</b><br><small>Reunión con la escuela</small></div>
+    <div class="tl"><b>Noviembre</b><br><small>Inicio de tratamiento 1 vez/semana</small></div>
+    <div class="tl"><b>Diciembre</b><br><small>Interconsulta con fonoaudiología</small></div>
+    <div class="tl"><b>Abril</b><br><small>Reevaluación para ver avances</small></div>
+  </div>
+</section>
+
+</div>
+<script>
+const tools=[
+ {e:"🧠",n:"WISC-V",s:"Inteligencia",d:"Mira cómo piensa, razona, recuerda y qué tan rápido trabaja. No da \"un número de inteligencia\" para etiquetar: muestra su perfil de fortalezas y desafíos."},
+ {e:"📖",n:"PROLEC-R",s:"Lectura",d:"Evalúa cada paso de la lectura: reconocer letras, leer palabras, entender oraciones y textos."},
+ {e:"✍️",n:"PROESC",s:"Escritura",d:"Mira cómo escribe al dictado, si respeta las reglas ortográficas y cómo arma un texto propio."},
+ {e:"🎨",n:"Técnicas proyectivas",s:"Emociones",d:"Dibujos y relatos que nos ayudan a entender cómo se siente y cómo se ve a sí mismo."},
+ {e:"🗣️",n:"Entrevistas",s:"Familia y escuela",d:"Conversamos con ustedes y con la maestra para conocer su historia y su día a día."},
+ {e:"👀",n:"Observación",s:"En el aula",d:"Lo observamos trabajando para ver qué lo ayuda y qué lo traba."}];
+const res=[
+ {n:"Comprensión verbal",h:"Entender y usar palabras",v:112,b:"Fortaleza"},
+ {n:"Razonamiento",h:"Resolver problemas nuevos",v:108,b:"Esperable para su edad"},
+ {n:"Visoespacial",h:"Formas, espacio, rompecabezas",v:100,b:"Esperable para su edad"},
+ {n:"Memoria de trabajo",h:"Retener y usar información",v:88,b:"Esperable, algo por debajo"},
+ {n:"Velocidad de procesamiento",h:"Hacer tareas simples rápido",v:79,b:"Necesita apoyo"},
+ {n:"Lectura de palabras",h:"PROLEC-R",v:72,b:"Necesita apoyo"},
+ {n:"Comprensión de textos",h:"PROLEC-R",v:96,b:"Esperable para su edad"}];
+const sug={fam:[
+ {e:"📚",t:"Leer juntos 10 minutos",d:"Por turnos: una página ustedes, una línea él. Que sea un momento lindo, no una prueba."},
+ {e:"⏱️",t:"Tarea en bloques cortos",d:"15 minutos y un recreo. Mejor poco y bien que mucho y peleado."},
+ {e:"💬",t:"Cuidar las palabras",d:"Elogiar el esfuerzo, no solo el resultado. Evitar comparaciones con su hermana."},
+ {e:"😴",t:"Más descanso",d:"Adelantar la hora de dormir y cortar pantallas una hora antes."}],
+esc:[
+ {e:"📄",t:"Menos copia",d:"Darle fotocopias o permitir fotos del pizarrón."},
+ {e:"🔇",t:"Lectura en voz alta solo si quiere",d:"O avisarle antes qué parte va a leer para que la practique."},
+ {e:"⏳",t:"Más tiempo en evaluaciones",d:"Y consignas leídas en voz alta por la docente."},
+ {e:"✅",t:"Evaluar lo que sabe",d:"Valorar el contenido por sobre la ortografía; permitir respuestas orales."}]};
+const pos=v=>Math.max(3,Math.min(97,(v-55)/(145-55)*100));
+document.getElementById('tools').innerHTML=tools.map((t,i)=>`<button class="tool" aria-pressed="false" data-i="${i}"><span class="ico">${t.e}</span><b>${t.n}</b><small>${t.s}</small></button>`).join('');
+document.getElementById('tools').onclick=e=>{const b=e.target.closest('.tool');if(!b)return;document.querySelectorAll('.tool').forEach(x=>x.setAttribute('aria-pressed',x===b));const t=tools[b.dataset.i];document.getElementById('toolinfo').innerHTML=`<b>${t.e} ${t.n}</b> — ${t.d}`;};
+document.getElementById('rows').innerHTML=res.map(r=>`<div class="row"><div class="lbl"><b>${r.n}</b><small>${r.h}</small></div><div><div class="track"><div class="dot" style="left:50%" data-l="${pos(r.v)}"></div></div><div class="score">Índice ${r.v} · ${r.b}</div></div></div>`).join('');
+requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.dot').forEach(d=>d.style.left=d.dataset.l+'%'),150));
+document.getElementById('pro').onchange=e=>document.getElementById('res').classList.toggle('pro',e.target.checked);
+const renderSug=k=>document.getElementById('sug').innerHTML=sug[k].map(s=>`<div class="card"><div class="e">${s.e}</div><b>${s.t}</b><p style="margin:4px 0 0">${s.d}</p></div>`).join('');
+renderSug('fam');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));renderSug(t.dataset.t);});
+</script>
+</body>
+</html>
