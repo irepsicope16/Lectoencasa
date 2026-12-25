@@ -1,9 +1,9 @@
-Reel 1 (el informe) - gancho
-Duración: 3,2 s (se recortaron 0,7 s de silencio al inicio y 0,5 s al final)
+Reel 1 (el informe) - gancho + globo de diálogo
+Duración: 6,7 s = gancho 3,2 s (video de Irene) + globo 3,5 s (placa animada, sin voz)
 Formato: 1080x1920, 30 fps, H.264 + AAC
-Audio: volumen medio original -31,8 dB (bajo): limpieza fuerte (filtro de graves, reducción de ruido, compresión), normalizado a -14 LUFS
-Imagen: cuadro completo reducido a 600x1067 con bordes redondeados; la cara no se recorta en ningún momento
-Texto: pregunta en Oswald mayúsculas; la palabra que se dice se resalta en una píldora roja (hace de subtítulo)
-Paleta: Iremos Aprendiendo (crema, rojo #CB3B1A, verde oscuro, salvia y terracota), a pedido de Irene
-Transcripción corregida: Whisper entendió "¿sí?" en lugar de "yo?"
-Sin logo: no hay archivo de logo disponible
+Audio: volumen medio original -31,8 dB (bajo): limpieza fuerte y normalizado a -14 LUFS. Durante el globo hay silencio.
+Imagen: cuadro completo reducido a 500x889, sin recortar la cara. En el globo se ve el último cuadro, congelado y atenuado.
+Estilo: placa "APP para psicólogos y psicopedagogos" de Iremos: pinceladas beige, rojo grueso (Archivo Black) para INFORME,
+  Oswald verde oscuro, cursiva marrón (Playfair), píldoras verdes y franja "Creadora: Lic. Irene Morbidelli".
+Subtítulo: la palabra que se dice se resalta en una píldora verde.
+Transcripción corregida: Whisper entendió "¿sí?" en lugar de "yo?".
