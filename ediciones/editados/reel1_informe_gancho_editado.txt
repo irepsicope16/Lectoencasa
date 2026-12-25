@@ -3,7 +3,7 @@ Duración: 3,2 s (se recortaron 0,7 s de silencio al inicio y 0,5 s al final)
 Formato: 1080x1920, 30 fps, H.264 + AAC
 Audio: volumen medio original -31,8 dB (bajo): limpieza fuerte (filtro de graves, reducción de ruido, compresión), normalizado a -14 LUFS
 Imagen: cuadro completo reducido a 600x1067 con bordes redondeados; la cara no se recorta en ningún momento
-Texto: pregunta en Fraunces, la palabra que se dice se resalta en verde agua (hace de subtítulo)
-Paleta: Método Brújula (crema, verde agua, lila, verde petróleo); sin terracota ni rojo
+Texto: pregunta en Oswald mayúsculas; la palabra que se dice se resalta en una píldora roja (hace de subtítulo)
+Paleta: Iremos Aprendiendo (crema, rojo #CB3B1A, verde oscuro, salvia y terracota), a pedido de Irene
 Transcripción corregida: Whisper entendió "¿sí?" en lugar de "yo?"
 Sin logo: no hay archivo de logo disponible
