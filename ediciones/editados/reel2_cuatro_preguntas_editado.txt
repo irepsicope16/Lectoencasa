@@ -1,0 +1,7 @@
+Reel 2 (segundo gancho) - cuatro preguntas seguidas
+Duración: 13,7 s, 1080x1920, 30 fps
+Audio: volumen medio original -32,2 dB (bajo): limpieza fuerte y normalizado a -14 LUFS
+Imagen: video completo con su fondo real, sin marco ni recorte, bajado 480 px y fundido con el crema
+Texto: título fijo "lo que me preguntan de MÉTODO BRÚJULA"; cada pregunta aparece cuando se dice, con contador 1/4 a 4/4
+Transcripción corregida: Whisper entendió "A" por "app" y "mientras he visto" por "mi entrevista"
+Falta: cierre con llamada a la acción (Escribime BRÚJULA)

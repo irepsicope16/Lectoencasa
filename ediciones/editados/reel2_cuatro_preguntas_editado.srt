@@ -1,0 +1,15 @@
+1
+00:00:00,550 --> 00:00:03,900
+¿Una app le va a decir qué estudiar? No.
+
+2
+00:00:05,320 --> 00:00:07,200
+¿Y mi entrevista dónde queda?
+
+3
+00:00:08,760 --> 00:00:10,500
+¿En qué se basan las actividades?
+
+4
+00:00:11,680 --> 00:00:13,000
+¿Dónde quedan los datos?
