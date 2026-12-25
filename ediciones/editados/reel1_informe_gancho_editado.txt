@@ -2,8 +2,7 @@ Reel 1 (el informe) - gancho + globo de diálogo
 Duración: 6,7 s = gancho 3,2 s (video de Irene) + globo 3,5 s (placa animada, sin voz)
 Formato: 1080x1920, 30 fps, H.264 + AAC
 Audio: volumen medio original -31,8 dB (bajo): limpieza fuerte y normalizado a -14 LUFS. Durante el globo hay silencio.
-Imagen: cuadro completo reducido a 500x889, sin recortar la cara. En el globo se ve el último cuadro, congelado y atenuado.
-Estilo: placa "APP para psicólogos y psicopedagogos" de Iremos: pinceladas beige, rojo grueso (Archivo Black) para INFORME,
-  Oswald verde oscuro, cursiva marrón (Playfair), píldoras verdes y franja "Creadora: Lic. Irene Morbidelli".
+Imagen: video completo con su fondo real, sin marco ni recorte, bajado 420 px y fundido con el crema de arriba. En el globo, último cuadro congelado.
+Estilo: placa de Iremos (pinceladas, Archivo Black rojo, Oswald verde oscuro, cursiva Playfair, píldoras verdes). Título grande "lo que me preguntan de MÉTODO BRÚJULA" bajado para que no lo tape Instagram.
 Subtítulo: la palabra que se dice se resalta en una píldora verde.
 Transcripción corregida: Whisper entendió "¿sí?" en lugar de "yo?".
